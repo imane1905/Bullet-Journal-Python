@@ -1,51 +1,128 @@
-from bullet_journal.entrees import Tache, Note
+from datetime import date
+
+import pytest
+
+from bullet_journal.entrees import Note, Tache
+from bullet_journal.exceptions import (
+    DateInvalideErreur,
+    EntreeIntrouvableErreur,
+    TransitionInterditeErreur,
+)
 from bullet_journal.journal import Journal
-from bullet_journal.exceptions import EntreeIntrouvableErreur
 
-# 1. On initialise le journal
-mon_journal = Journal()
 
-# 2. On crée des entrées 
-tache1 = Tache("Examen maths", "Réviser Proba")
-tache2 = Tache("Finir oral", "Faire Powerpoint")
-note1 = Note("Idée", "Faire un gâteau")
+def test_lister_taches_actives():
+    mon_journal = Journal()
+    # creation entrees
+    tache1 = Tache("Examen maths", "Réviser Proba")
+    tache2 = Tache("Finir oral", "Faire Powerpoint")
+    note1 = Note("Idée", "Faire un gâteau")
+    # ajout au journal
+    mon_journal.ajouter_entree(tache1)
+    mon_journal.ajouter_entree(tache2)
+    mon_journal.ajouter_entree(note1)
+    assert len(mon_journal.lister_taches_actives()) == 2
+    # on termine la premiere tache
+    tache1.terminer()
+    # il en reste qu'une
+    taches_actives_apres = mon_journal.lister_taches_actives()
+    assert len(taches_actives_apres) == 1
+    assert taches_actives_apres[0].nom == "Finir oral"
 
-# 3. On les ajoute au journal
-mon_journal.ajouter_entree(tache1)
-mon_journal.ajouter_entree(tache2)
-mon_journal.ajouter_entree(note1)
 
-# Test de lister_taches_actives : doit retourner les 2 tâches
-taches_actives = mon_journal.lister_taches_actives()
-print(f"Nombre de tâches actives : {len(taches_actives)}")  # Doit afficher 2
+def test_recuperer_entree():
+    mon_journal = Journal()
+    tache2 = Tache("Finir oral", "Faire Powerpoint")
+    mon_journal.ajouter_entree(tache2)
+    recup = mon_journal.recuperer_entree(tache2.id)
+    assert recup.nom == "Finir oral"
 
-# Test de modification d'état : on termine la première tâche
-tache1.terminer()
 
-# On reliste : il ne doit plus en rester qu'une seule active
-taches_actives_apres = mon_journal.lister_taches_actives()
-print(f"Nombre de tâches actives après 1 fin : {len(taches_actives_apres)}")  # Doit afficher 1
-print(f"Tâche active restante : {taches_actives_apres[0].nom}")  # Doit afficher 'Finir le projet'
+def test_recuperer_id_inconnu():
+    mon_journal = Journal()
+    #pytest.raises verifie que l'erreur est bien declenchee
+    with pytest.raises(EntreeIntrouvableErreur):
+        mon_journal.recuperer_entree("id-inconnu-123")
 
-# Test de récupération par ID
-recup = mon_journal.recuperer_entree(tache2.id)
-print(f"Tâche récupérée par ID : {recup.nom}")  # Doit afficher 'Finir le projet'
 
-# Test d'erreur (doit déclencher l'exception)
-try:
-    mon_journal.recuperer_entree("id-inconnu-123")
-except EntreeIntrouvableErreur as e:
-    print(f"Exception bien attrapée : {e}")
+def test_supprimer_entree():
+    mon_journal = Journal()
+    note1 = Note("idee", "faire un gâteau")
+    mon_journal.ajouter_entree(note1)
+    mon_journal.supprimer_entree(note1.id)
+    with pytest.raises(EntreeIntrouvableErreur):
+        mon_journal.recuperer_entree(note1.id)
 
-# Test de suppression valide : on supprime note_1
-mon_journal.supprimer_entree(note1.id)
-try:
-    mon_journal.recuperer_entree(note1.id)
-except EntreeIntrouvableErreur as e:
-    print(f"Suppression confirmée, entrée introuvable : {e}")
 
-# Test de suppression d'un ID inconnu
-try:
-    mon_journal.supprimer_entree("id-inconnu-123")
-except EntreeIntrouvableErreur as e:
-    print(f"Erreur de suppression bien attrapée : {e}")
+def test_supprimer_id_inconnu():
+    mon_journal = Journal()
+    with pytest.raises(EntreeIntrouvableErreur):
+        mon_journal.supprimer_entree("id-inconnu-123")
+
+
+def test_terminer_tache_abandonnee():
+    tache = Tache("Sport", "Courir")
+    tache.abandonner()
+    with pytest.raises(TransitionInterditeErreur):
+        tache.terminer()
+
+
+def test_migrer_tache():
+    mon_journal = Journal()
+    tache = Tache("Courses", "Pain", date(2026, 12, 1))
+    mon_journal.ajouter_entree(tache)
+    nouvelle = mon_journal.migrer_tache(tache.id, date(2026, 12, 2))
+    assert tache.etat == "migrée"
+    assert nouvelle.etat == "à faire"
+    assert nouvelle.date_prevue == date(2026, 12, 2)
+    # la nouvelle tache a un autre id
+    assert nouvelle.id != tache.id
+
+
+def test_migrer_vers_date_passee():
+    mon_journal = Journal()
+    tache = Tache("Courses", "Pain", date(2026, 12, 1))
+    mon_journal.ajouter_entree(tache)
+    with pytest.raises(DateInvalideErreur):
+        mon_journal.migrer_tache(tache.id, date(2026, 11, 30))
+
+
+def test_migrer_tache_terminee():
+    mon_journal = Journal()
+    tache = Tache("Courses", "Pain", date(2026, 12, 1))
+    mon_journal.ajouter_entree(tache)
+    tache.terminer()
+    with pytest.raises(TransitionInterditeErreur):
+        mon_journal.migrer_tache(tache.id, date(2026, 12, 2))
+
+
+def test_migrer_une_note():
+    mon_journal = Journal()
+    note1 = Note("Idée", "Faire un gâteau")
+    mon_journal.ajouter_entree(note1)
+    with pytest.raises(TransitionInterditeErreur):
+        mon_journal.migrer_tache(note1.id, date(2026, 12, 2))
+
+
+def test_ajouter_tache():
+    mon_journal = Journal()
+    tache = mon_journal.ajouter_tache("Courses", "Pain")
+    # la tache est dans le journal et prevue aujourd'hui
+    assert tache.id in mon_journal.entrees
+    assert tache.date_prevue == date.today()
+
+
+def test_terminer_tache():
+    mon_journal = Journal()
+    tache = mon_journal.ajouter_tache("Courses", "Pain")
+    mon_journal.terminer_tache(tache.id)
+    assert tache.etat == "terminée"
+
+
+def test_terminer_une_note():
+    mon_journal = Journal()
+    note1 = Note("Idée", "Faire un gâteau")
+    mon_journal.ajouter_entree(note1)
+    # on ne peut pas terminer une note
+    with pytest.raises(TransitionInterditeErreur):
+        mon_journal.terminer_tache(note1.id)
