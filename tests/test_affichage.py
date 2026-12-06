@@ -1,10 +1,12 @@
-    """Tests du Daily Log et du Monthly Log"""
+"""Tests du Daily Log et du Monthly Log"""
     
 from datetime import date
 
-from bullet_journal.affichage import afficher_daily_log, entrees_du_jour
+from bullet_journal.affichage import afficher_daily_log, afficher_monthly_log, entrees_du_jour, entrees_du_mois
 from bullet_journal.entrees import Note, Tache
 from bullet_journal.journal import Journal
+
+
 
 #DAILY LOG
 def test_entrees_du_jour():
