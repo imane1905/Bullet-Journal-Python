@@ -5,7 +5,7 @@ from bullet_journal.entrees import Evenement, Note, Tache
 from bullet_journal.exceptions import ErreurDansBulletJournal
 from bullet_journal.gestion_logs import configurer_logs
 from bullet_journal.journal import Journal
-from bullet_journal.migrations_taches import migrer_fin_de_journee
+from bullet_journal.migration_taches import migrer_fin_de_journee
 
 #on prepare les fichiers de logs
 configurer_logs()
