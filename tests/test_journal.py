@@ -1,3 +1,5 @@
+"""Tests du journal : ajout, recherche, suppression et migration."""
+
 from datetime import date
 
 import pytest
@@ -40,7 +42,7 @@ def test_recuperer_entree():
 
 def test_recuperer_id_inconnu():
     mon_journal = Journal()
-    #pytest.raises verifie que l'erreur est bien declenchee
+    # pytest.raises verifie que l'erreur est bien declenchee
     with pytest.raises(EntreeIntrouvableErreur):
         mon_journal.recuperer_entree("id-inconnu-123")
 

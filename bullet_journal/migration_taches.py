@@ -1,3 +1,5 @@
+"""Migration des tâches non terminées en fin de journée ou de mois."""
+
 from datetime import date
 
 from bullet_journal.affichage import entrees_du_jour, entrees_du_mois
@@ -5,7 +7,13 @@ from bullet_journal.entrees import Tache
 from bullet_journal.journal import Journal
 
 
-def migrer_fin_de_journee(journal: Journal, jour: date, nouveau_jour: date) -> list[Tache]:
+def migrer_fin_de_journee(
+    journal: Journal, jour: date, nouveau_jour: date
+) -> list[Tache]:
+    """Migre toutes les tâches à faire d'un jour vers un autre jour.
+
+    :return: la liste des nouvelles tâches créées
+    """
     nouvelles_taches = []
     for entree in entrees_du_jour(journal, jour):
         # on migre que les taches qui sont encore a faire
@@ -16,6 +24,10 @@ def migrer_fin_de_journee(journal: Journal, jour: date, nouveau_jour: date) -> l
 
 
 def migrer_fin_de_mois(journal: Journal, annee: int, mois: int) -> list[Tache]:
+    """Migre les tâches à faire d'un mois vers le 1er du mois suivant.
+
+    :return: la liste des nouvelles tâches créées
+    """
     # on calcule le 1er jour du mois suivant
     # si on est en decembre on passe a janvier donc 1
     if mois == 12:

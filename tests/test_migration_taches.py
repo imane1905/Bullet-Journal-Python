@@ -1,8 +1,13 @@
+"""Tests de la migration de fin de journée et de fin de mois."""
+
 from datetime import date
 
 from bullet_journal.entrees import Note, Tache
 from bullet_journal.journal import Journal
-from bullet_journal.migration_taches import migrer_fin_de_journee, migrer_fin_de_mois
+from bullet_journal.migration_taches import (
+    migrer_fin_de_journee,
+    migrer_fin_de_mois,
+)
 
 
 def test_migrer_fin_de_journee():
@@ -15,7 +20,9 @@ def test_migrer_fin_de_journee():
     mon_journal.ajouter_entree(note)
     finie.terminer()
 
-    nouvelles = migrer_fin_de_journee(mon_journal, date(2026, 12, 1), date(2026, 12, 2))
+    nouvelles = migrer_fin_de_journee(
+        mon_journal, date(2026, 12, 1), date(2026, 12, 2)
+    )
 
     # la tache a faire est migree (pas la terminee)
     assert len(nouvelles) == 1
