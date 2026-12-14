@@ -1,4 +1,4 @@
-"""Tests de creation des entrees"""
+"""Tests de création des entrées."""
 
 from datetime import date
 

@@ -1,14 +1,18 @@
-"""Tests du Daily Log et du Monthly Log"""
-    
+"""Tests du Daily Log et du Monthly Log."""
+
 from datetime import date
 
-from bullet_journal.affichage import afficher_daily_log, afficher_monthly_log, entrees_du_jour, entrees_du_mois
+from bullet_journal.affichage import (
+    afficher_daily_log,
+    afficher_monthly_log,
+    entrees_du_jour,
+    entrees_du_mois,
+)
 from bullet_journal.entrees import Note, Tache
 from bullet_journal.journal import Journal
 
 
-
-#DAILY LOG
+# DAILY LOG
 def test_entrees_du_jour():
     mon_journal = Journal()
     tache1 = Tache("Courses", "Pain", date(2026, 12, 1))
@@ -32,7 +36,9 @@ def test_afficher_daily_log():
     assert "* • Courses : Pain" in texte
     assert "– Idée : Faire un gâteau" in texte
 
-#MONTH LOG
+
+# MONTH LOG
+
 
 def test_entrees_du_mois():
     mon_journal = Journal()
@@ -42,9 +48,10 @@ def test_entrees_du_mois():
     mon_journal.ajouter_entree(tache1)
     mon_journal.ajouter_entree(tache2)
     mon_journal.ajouter_entree(tache3)
-    #decembre contient 2 taches et janvier 1
+    # decembre contient 2 taches et janvier 1
     resultat = entrees_du_mois(mon_journal, 2026, 12)
     assert resultat == [tache1, tache2]
+
 
 def test_afficher_monthly_log():
     mon_journal = Journal()

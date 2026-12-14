@@ -1,3 +1,4 @@
+"""Démonstration de la bibliothèque Bullet Journal."""
 from datetime import date
 
 from bullet_journal.affichage import afficher_daily_log, afficher_monthly_log
@@ -7,7 +8,7 @@ from bullet_journal.gestion_logs import configurer_logs
 from bullet_journal.journal import Journal
 from bullet_journal.migration_taches import migrer_fin_de_journee
 
-#on prepare les fichiers de logs
+"""Démonstration de la bibliothèque Bullet Journal."""
 configurer_logs()
 
 # on cree le journal

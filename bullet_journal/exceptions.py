@@ -1,16 +1,25 @@
-#pour l'instant pass dans toutes les classe on les remplira en fct des etapes du projet
+"""Exceptions personnalisées du Bullet Journal.
+
+Toutes les erreurs héritent de ErreurDansBulletJournal, comme ça on peut
+toutes les attraper avec un seul except.
+"""
+
 
 class ErreurDansBulletJournal(Exception):
-    pass
+    """Erreur de base de la bibliothèque Bullet Journal."""
+
 
 class EntreeIntrouvableErreur(ErreurDansBulletJournal):
-    pass
+    """Aucune entrée ne correspond à l'identifiant demandé."""
+
 
 class TransitionInterditeErreur(ErreurDansBulletJournal):
-    pass
+    """Changement d'état interdit (ex : terminer une tâche abandonnée)."""
+
 
 class NomVideErreur(ErreurDansBulletJournal):
-    pass
+    """Le nom d'une entrée est vide ou ne contient que des espaces."""
+
 
 class DateInvalideErreur(ErreurDansBulletJournal):
-    pass
+    """La date donnée n'est pas valide (ex : migration dans le passé)."""
