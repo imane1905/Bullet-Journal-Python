@@ -8,7 +8,7 @@
 - [Pré-requis](#pré-requis)
 - [Guide d'installation](#guide-dinstallation-)
 - [Guide d'utilisation](#guide-dutilisation-)
-- [Tests et qualité du code](#tests-et-qualité-du-code-)
+- [Tests du code](#tests-et-qualité-du-code-)
 - [Structure du projet](#structure-du-projet)
 - [Auteurs](#auteurs-)
 
@@ -102,16 +102,16 @@ La structure de notre projet est la suivante :
 
 <pre>├── bullet_journal/
 │   ├── affichage.py          # Daily Log et Monthly Log
-│   ├── entrees.py            # Tache, Evenement, Note
+│   ├── entrees.py            # tache, evenement, note
 │   ├── exceptions.py         # exceptions personnalisées
 │   ├── gestion_logs.py       # fichiers de logs
-│   ├── journal.py            # classe Journal
+│   ├── journal.py            # classe le Journal
 │   ├── migration_taches.py   # migration des tâches
 │   └── persistance.py        # sauvegarde JSON
 ├── docs/                     # documentation Sphinx
 ├── logs/                     # debug.log et erreurs.log
 ├── tests/                    # tests pytest
-├── main.py                   # programme de démonstration
+├── main.py                   # programme 
 ├── requirements.txt
 └── README.md</pre>
 
