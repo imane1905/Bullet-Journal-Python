@@ -113,7 +113,7 @@ La structure de notre projet est la suivante :
 ├── docs/                     # documentation Sphinx
 ├── logs/                     # debug.log et erreurs.log
 ├── tests/                    # tests pytest
-├── main.py                   # programme de démonstration
+├── main.py                   # programme
 ├── requirements.txt
 └── README.md</pre>
 
