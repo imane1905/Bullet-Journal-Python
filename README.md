@@ -20,7 +20,6 @@ Les tâches qui ne sont pas terminées peuvent être migrées vers un autre jour
 ## Fonctionnalités 
 
 - Trois types d'entrées : **tâches**, **événements** et **notes**
-- Signifiants : `*` pour une priorité, `!` pour une idée
 - Plusieurs états pour une tâche : à faire, terminée, migrée, planifiée, abandonnée
 - Affichage du Daily Log et du Monthly Log
 - Migration des tâches non terminées en fin de journée ou en fin de mois
