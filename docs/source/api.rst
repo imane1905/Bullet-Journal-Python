@@ -38,4 +38,10 @@ Exceptions
 
 .. automodule:: bullet_journal.exceptions
    :members:
-   
+
+
+Persistance
+-----------
+
+.. automodule:: bullet_journal.persistance
+   :members:
