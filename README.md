@@ -1,5 +1,5 @@
 # PROJET Bullet Journal
-<img src="docs/source/bullet_image.webp" alt="Bullet Journal" width="400"/>
+<img src="docs/source/bullet_image.webp" alt="Bullet Journal" width="500"/>
 
 ## Table des matières
 
@@ -22,14 +22,14 @@ Les tâches qui ne sont pas terminées peuvent être migrées vers un autre jour
 - Trois types d'entrées : **tâches**, **événements** et **notes**
 - Signifiants : `*` pour une priorité, `!` pour une idée
 - Plusieurs états pour une tâche : à faire, terminée, migrée, planifiée, abandonnée
-- Affichage du Daily Log** et du Monthly Log
+- Affichage du Daily Log et du Monthly Log
 - Migration des tâches non terminées en fin de journée ou en fin de mois
 - Sauvegarde et rechargement du journal au format JSON
 - Logs : `debug.log` garde tout l'historique, `erreurs.log` garde seulement les erreurs
 
 ## Pré-requis
 
-- Python 3.10 ou plus
+- Python 3.10 
 - pip
 
 ## Guide d'installation 📔
