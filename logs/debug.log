@@ -1,1 +1,16 @@
 
+2026-12-15 11:10:34,741 - DEBUG - Entrée créée : Réviser (id 852f7eed-d5a4-4d71-8896-bfb274869f73)
+2026-12-15 11:10:34,741 - DEBUG - Entrée créée : Courses (id dba9cb72-d453-4114-8d7a-365a50459627)
+2026-12-15 11:10:34,742 - DEBUG - Entrée créée : Rendez-vous (id e8a8b27f-588b-41da-826d-4e0fa890a066)
+2026-12-15 11:10:34,742 - DEBUG - Entrée créée : Idée (id 81f20123-3704-4cb2-bda9-9da9e73948bd)
+2026-12-15 11:10:34,743 - INFO - Entrée ajoutée au journal : Réviser (id 852f7eed-d5a4-4d71-8896-bfb274869f73)
+2026-12-15 11:10:34,744 - INFO - Entrée ajoutée au journal : Courses (id dba9cb72-d453-4114-8d7a-365a50459627)
+2026-12-15 11:10:34,744 - INFO - Entrée ajoutée au journal : Rendez-vous (id e8a8b27f-588b-41da-826d-4e0fa890a066)
+2026-12-15 11:10:34,745 - INFO - Entrée ajoutée au journal : Idée (id 81f20123-3704-4cb2-bda9-9da9e73948bd)
+2026-12-15 11:10:34,745 - INFO - Signifiant * ajouté à Réviser
+2026-12-15 11:10:34,745 - INFO - Tâche terminée : Réviser (id 852f7eed-d5a4-4d71-8896-bfb274869f73)
+2026-12-15 11:10:34,745 - DEBUG - Entrée créée : Courses (id 2ce04364-9771-4888-b950-e8fdf738a479)
+2026-12-15 11:10:34,746 - INFO - Tâche migrée : Courses du 2026-12-01 au 2026-12-02
+2026-12-15 11:10:34,746 - INFO - Entrée ajoutée au journal : Courses (id 2ce04364-9771-4888-b950-e8fdf738a479)
+2026-12-15 11:10:34,746 - ERROR - Impossible d'abandonner Réviser : tâche terminée
+2026-12-15 11:10:34,747 - ERROR - Entrée introuvable : id-inconnu
