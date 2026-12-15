@@ -14,3 +14,18 @@
 2026-12-15 11:10:34,746 - INFO - Entrée ajoutée au journal : Courses (id 2ce04364-9771-4888-b950-e8fdf738a479)
 2026-12-15 11:10:34,746 - ERROR - Impossible d'abandonner Réviser : tâche terminée
 2026-12-15 11:10:34,747 - ERROR - Entrée introuvable : id-inconnu
+2026-12-15 13:18:01,902 - DEBUG - Entrée créée : Réviser (id 5280a1a9-d004-4cc4-9db0-bbf9c118e57e)
+2026-12-15 13:18:01,902 - DEBUG - Entrée créée : Courses (id 0c33db83-ccd1-4874-b302-69ccc93dfbec)
+2026-12-15 13:18:01,902 - DEBUG - Entrée créée : Rendez-vous (id 3edd7a5f-7cee-458c-8ece-585795599b86)
+2026-12-15 13:18:01,902 - DEBUG - Entrée créée : Idée (id 468e7f70-57e5-43c8-be34-380f8b0b1ffb)
+2026-12-15 13:18:01,902 - INFO - Entrée ajoutée au journal : Réviser (id 5280a1a9-d004-4cc4-9db0-bbf9c118e57e)
+2026-12-15 13:18:01,902 - INFO - Entrée ajoutée au journal : Courses (id 0c33db83-ccd1-4874-b302-69ccc93dfbec)
+2026-12-15 13:18:01,902 - INFO - Entrée ajoutée au journal : Rendez-vous (id 3edd7a5f-7cee-458c-8ece-585795599b86)
+2026-12-15 13:18:01,902 - INFO - Entrée ajoutée au journal : Idée (id 468e7f70-57e5-43c8-be34-380f8b0b1ffb)
+2026-12-15 13:18:01,902 - INFO - Signifiant * ajouté à Réviser
+2026-12-15 13:18:01,902 - INFO - Tâche terminée : Réviser (id 5280a1a9-d004-4cc4-9db0-bbf9c118e57e)
+2026-12-15 13:18:01,902 - DEBUG - Entrée créée : Courses (id 8e3b2e45-3a3c-456f-afdb-6aff4656983d)
+2026-12-15 13:18:01,902 - INFO - Tâche migrée : Courses du 2026-12-01 au 2026-12-02
+2026-12-15 13:18:01,903 - INFO - Entrée ajoutée au journal : Courses (id 8e3b2e45-3a3c-456f-afdb-6aff4656983d)
+2026-12-15 13:18:01,903 - ERROR - Impossible d'abandonner Réviser : tâche terminée
+2026-12-15 13:18:01,903 - ERROR - Entrée introuvable : id-inconnu
