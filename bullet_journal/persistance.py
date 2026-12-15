@@ -59,7 +59,7 @@ def sauvegarder(liste_entrees: list, nom_fichier: str) -> None:
 
 
 def charger(nom_fichier: str) -> list:
-     """Recharge les entrées sauvegardées dans un fichier JSON"""
+    """Recharge les entrées sauvegardées dans un fichier JSON"""
     with open(nom_fichier, "r", encoding="utf-8") as fichier:
         # on recupere la liste
         liste_dictionnaire = json.load(fichier)
