@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def transformer(objet):
+    """Transforme une entrée en dictionnaire que json peut écrire"""
     # on cree notre dictionnaire avec les infos de toutes les entrees
     dictionnaire = {
         # on obtient le nom avec .__name__ pour que json puisse lire
@@ -40,6 +41,7 @@ def transformer(objet):
 
 
 def sauvegarder(liste_entrees: list, nom_fichier: str) -> None:
+    """Sauvegarde une liste d'entrées dans un fichier JSON"""
     liste_dictionnaire = []
 
     for entree in liste_entrees:
@@ -57,6 +59,7 @@ def sauvegarder(liste_entrees: list, nom_fichier: str) -> None:
 
 
 def charger(nom_fichier: str) -> list:
+     """Recharge les entrées sauvegardées dans un fichier JSON"""
     with open(nom_fichier, "r", encoding="utf-8") as fichier:
         # on recupere la liste
         liste_dictionnaire = json.load(fichier)
