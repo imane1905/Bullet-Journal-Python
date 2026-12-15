@@ -1,5 +1,5 @@
 # PROJET Bullet Journal
-
+<img src="docs/source/bullet_image.webp" alt="Bullet Journal" width="400"/>
 
 ## Table des matières
 
