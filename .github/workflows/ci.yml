@@ -1,1 +1,20 @@
+name: CI
 
+on: [push, pull_request]
+
+jobs:
+  verifications:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les outils
+        run: pip install -r requirements.txt
+      - name: Verifier PEP 8
+        run: flake8 bullet_journal tests main.py
+      - name: Verifier les docstrings
+        run: pydocstyle --select=D100,D101,D102,D103,D104,D107 bullet_journal
+      - name: Lancer les tests
+        run: pytest
