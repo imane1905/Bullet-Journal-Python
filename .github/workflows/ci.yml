@@ -18,3 +18,5 @@ jobs:
         run: pydocstyle --select=D100,D101,D102,D103,D104,D107 bullet_journal
       - name: Lancer les tests
         run: python -m pytest
+      - name: Generer la documentation
+        run: python -m sphinx -b html docs/source docs/build/html
