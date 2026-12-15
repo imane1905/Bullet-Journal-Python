@@ -14,10 +14,10 @@
 
 ## Introduction 📝
 
-Notre projet consiste à créer une bibliothèque en Python pour gérer un Bullet Journal. On peut y noter des tâches, des événements et des notes avec les symboles du rapid logging, et les afficher sous forme de Daily Log (une journée) ou de Monthly Log (un mois).
-Les tâches qui ne sont pas terminées peuvent être migrées vers un autre jour. Le journal peut être sauvegardé dans un fichier JSON, et les actions et erreurs sont enregistrées dans des fichiers de logs.
+Notre projet consiste à créer une bibliothèque en Python pour gérer un Bullet Journal. On peut y noter des tâches, des événements et des notes, les afficher sous forme de Daily Log ou de Monthly Log.
+Les tâches qui ne sont pas terminées peuvent être migrées vers un autre jour.
 
-## Fonctionnalités ✨
+## Fonctionnalités 
 
 - Trois types d'entrées : **tâches**, **événements** et **notes**
 - Signifiants : `*` pour une priorité, `!` pour une idée
@@ -51,8 +51,6 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
-
-<img src="docs/images/demo.svg" alt="Exemple d'exécution" width="600"/>
 
 ### Utiliser la bibliothèque dans son code
 ```python
