@@ -1,10 +1,13 @@
 """Migration des tâches non terminées en fin de journée ou de mois."""
 
+import logging
 from datetime import date
 
 from bullet_journal.affichage import entrees_du_jour, entrees_du_mois
 from bullet_journal.entrees import Tache
 from bullet_journal.journal import Journal
+
+logger = logging.getLogger(__name__)
 
 
 def migrer_fin_de_journee(
@@ -20,6 +23,9 @@ def migrer_fin_de_journee(
         if isinstance(entree, Tache) and entree.etat == "à faire":
             nouvelle = journal.migrer_tache(entree.id, nouveau_jour)
             nouvelles_taches.append(nouvelle)
+    # on ecrit dans les logs combien de taches ont ete migrees
+    logger.info("Fin de journée : %d tâche(s) migrée(s) du %s au %s",
+                len(nouvelles_taches), jour, nouveau_jour)
     return nouvelles_taches
 
 
@@ -40,4 +46,7 @@ def migrer_fin_de_mois(journal: Journal, annee: int, mois: int) -> list[Tache]:
         if isinstance(entree, Tache) and entree.etat == "à faire":
             nouvelle = journal.migrer_tache(entree.id, premier_jour_suivant)
             nouvelles_taches.append(nouvelle)
+    # on ecrit dans les logs combien de taches ont ete migrees
+    logger.info("Fin de mois : %d tâche(s) migrée(s) au %s",
+                len(nouvelles_taches), premier_jour_suivant)
     return nouvelles_taches
