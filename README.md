@@ -93,6 +93,9 @@ flake8 bullet_journal tests main.py
 
 ### Générer la documentation Sphinx
 python -m sphinx -b html docs/source docs/build/html
+
+### Puis ouvrir dans un navigateur
+docs/build/html/index.html 
 ```
 
 ## Structure du projet
