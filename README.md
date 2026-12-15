@@ -19,14 +19,13 @@ Les tâches qui ne sont pas terminées peuvent être migrées vers un autre jour
 
 ## Fonctionnalités ✨
 
-- Trois types d'entrées : **tâches**, **événements** (avec une heure optionnelle) et **notes**
-- **Signifiants** : `*` pour une priorité, `!` pour une idée
+- Trois types d'entrées : **tâches**, **événements** et **notes**
+- Signifiants : `*` pour une priorité, `!` pour une idée
 - Plusieurs états pour une tâche : à faire, terminée, migrée, planifiée, abandonnée
-- Affichage du **Daily Log** et du **Monthly Log**
-- **Migration** des tâches non terminées en fin de journée ou en fin de mois
-- **Sauvegarde et rechargement** du journal au format JSON
-- **Logs** : `debug.log` garde tout l'historique, `erreurs.log` garde seulement les erreurs
-- **Exceptions personnalisées** (nom vide, date invalide, transition interdite…)
+- Affichage du Daily Log** et du Monthly Log
+- Migration des tâches non terminées en fin de journée ou en fin de mois
+- Sauvegarde et rechargement du journal au format JSON
+- Logs : `debug.log` garde tout l'historique, `erreurs.log` garde seulement les erreurs
 
 ## Pré-requis
 
@@ -86,7 +85,7 @@ print(afficher_daily_log(journal, date(2026, 12, 1)))
 | `*` | priorité |
 | `!` | idée |
 
-## Tests et qualité du code ✅
+## Tests du code ✅
 
 ```bash
 ### Lancer les tests
@@ -98,8 +97,6 @@ flake8 bullet_journal tests main.py
 ### Générer la documentation Sphinx
 python -m sphinx -b html docs/source docs/build/html
 ```
-
-Ces vérifications sont aussi lancées automatiquement par GitHub Actions à chaque push et à chaque pull request.
 
 ## Structure du projet
 
@@ -122,8 +119,8 @@ La structure de notre projet est la suivante :
 
 ## Auteurs 👤
 
+👤 BATEOUI Imane
+
+👤 EISH Shahd
+
 👤 NJANKOU NANA Charmelle
-
-👤 NOM Shahd
-
-👤 NOM Imane
