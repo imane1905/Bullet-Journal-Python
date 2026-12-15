@@ -1,6 +1,7 @@
 """Sauvegarde et rechargement du journal au format JSON"""
 
 import logging
+import json
 
 logger = logging.getLogger(__name__)
 
@@ -33,3 +34,20 @@ def transformer(objet):
             dictionnaire["heure"] = str(objet.heure)
 
     return dictionnaire
+
+
+def sauvegarder(liste_entrees: list, nom_fichier: str) -> None:
+    liste_dictionnaire = []
+
+    for entree in liste_entrees:
+        # on traduit l'objet avec la fonction transformer
+        dictionnaire = transformer(entree)
+        # on ajoute ce dictionnaire a la liste qu'on a cree avant
+        liste_dictionnaire.append(dictionnaire)
+
+    # on ouvre le fichier en ecriture avec utf-8 pour les accents
+    with open(nom_fichier, "w", encoding="utf-8") as fichier:
+        # json ecrit la liste dans le fichier
+        json.dump(liste_dictionnaire, fichier)
+    logger.info("%d entrée(s) sauvegardée(s) dans %s",
+                len(liste_dictionnaire), nom_fichier)
