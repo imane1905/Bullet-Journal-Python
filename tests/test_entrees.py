@@ -40,6 +40,7 @@ def test_creation_note():
     ma_note = Note("Idée de cadeau", "un nouveau bracelet")
     assert ma_note.nom == "Idée de cadeau"
 
+
 def test_nom_vide():
     # nom vide refuse
     with pytest.raises(NomVideErreur):
