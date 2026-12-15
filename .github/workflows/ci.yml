@@ -17,4 +17,4 @@ jobs:
       - name: Verifier les docstrings
         run: pydocstyle --select=D100,D101,D102,D103,D104,D107 bullet_journal
       - name: Lancer les tests
-        run: pytest
+        run: python -m pytest
