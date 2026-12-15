@@ -46,7 +46,7 @@ pip install -r requirements.txt
 
 ## Guide d'utilisation 📋
 
-### Exécuter le programme de démonstration
+### Exécuter le programme 
 ```bash
 python main.py
 ```
